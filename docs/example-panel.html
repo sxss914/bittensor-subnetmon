@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bittensor Subnet Monitor</title>
+<style>
+  :root { --fg:#1a1a1a; --muted:#666; --line:#e5e5e5; }
+  * { box-sizing:border-box; }
+  body { font:14px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+         color:var(--fg); margin:0; padding:28px; background:#fafafa; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .meta { color:var(--muted); font-size:12px; margin-bottom:20px; }
+  .cards { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 16px; min-width:140px; }
+  .card .k { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .card .v { font-size:20px; font-weight:600; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { padding:8px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { background:#f4f4f4; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  tr:last-child td { border-bottom:none; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sub { color:var(--muted); font-size:11px; }
+  .why { color:var(--muted); font-size:11px; max-width:280px; }
+  .score { padding:2px 8px; border-radius:10px; font-weight:600; font-size:12px; }
+  .score.ok { background:#e8f5e9; color:#2e7d32; }
+  .score.mid { background:#fff8e1; color:#f57f17; }
+  .score.low { background:#ffebee; color:#c62828; }
+  .badge { padding:1px 6px; border-radius:8px; font-size:10px; margin-left:4px; }
+  .badge.warn { background:#fff3e0; color:#e65100; }
+  .badge.bad { background:#ffebee; color:#c62828; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin-top:20px; }
+  code { background:#f0f0f0; padding:1px 5px; border-radius:4px; font-size:12px; }
+</style></head>
+<body>
+  <h1>Bittensor Subnet Monitor</h1>
+  <div class="meta">report generated from <code>3</code> samples/subnet ·
+    15 subnets · total emission 86.4278 ·
+    thresholds in <code>config.py</code></div>
+
+  <div class="cards">
+    <div class="card"><div class="k">Subnets</div><div class="v">15</div></div>
+    <div class="card"><div class="k">Anomalies</div><div class="v">2</div></div>
+    <div class="card"><div class="k">Median health</div>
+      <div class="v">0.87</div></div>
+    <div class="card"><div class="k">Top emission</div>
+      <div class="v">Taoshi</div></div>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th>#</th><th>Subnet</th><th>Emission</th><th>Share</th><th>Trend</th>
+      <th>Vals</th><th>Miners</th><th>Top1 stake</th><th>Health</th><th>Why</th>
+    </tr></thead>
+    <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td><b>Taoshi</b><div class="sub">netuid 8 · trading</div></td>
+          <td class="num">31.72900</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="44.1" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">36.7%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,25.8 55.0,26.0 110.0,2.0"/></svg></td>
+          <td class="num">67</td>
+          <td class="num">59</td>
+          <td class="num">29%</td>
+          <td><span class="score ok">0.66</span></td>
+          <td class="why">emission unstable (CV 0.65) <span class="badge warn">spike +67.2σ</span></td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td><b>Zeus</b><div class="sub">netuid 18 · forecasting</div></td>
+          <td class="num">9.10613</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="12.6" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">10.5%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,25.7 55.0,26.0 110.0,2.0"/></svg></td>
+          <td class="num">14</td>
+          <td class="num">188</td>
+          <td class="num">21%</td>
+          <td><span class="score ok">0.90</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td><b>Celium</b><div class="sub">netuid 51 · compute</div></td>
+          <td class="num">7.96966</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="11.1" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">9.2%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,13.7 55.0,26.0 110.0,2.0"/></svg></td>
+          <td class="num">45</td>
+          <td class="num">91</td>
+          <td class="num">26%</td>
+          <td><span class="score ok">0.92</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td><b>Unknown42</b><div class="sub">netuid 42 · other</div></td>
+          <td class="num">6.90243</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="9.6" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">8.0%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,2.2 110.0,2.0"/></svg></td>
+          <td class="num">20</td>
+          <td class="num">176</td>
+          <td class="num">42%</td>
+          <td><span class="score ok">0.88</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td><b>Templar</b><div class="sub">netuid 3 · inference</div></td>
+          <td class="num">5.62340</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="7.8" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">6.5%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#c62828" stroke-width="1.6" points="0.0,2.0 55.0,26.0 110.0,16.9"/></svg></td>
+          <td class="num">7</td>
+          <td class="num">114</td>
+          <td class="num">20%</td>
+          <td><span class="score ok">0.80</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td><b>Coldint</b><div class="sub">netuid 29 · inference</div></td>
+          <td class="num">5.62022</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="7.8" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">6.5%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,2.0 110.0,16.3"/></svg></td>
+          <td class="num">54</td>
+          <td class="num">26</td>
+          <td class="num">32%</td>
+          <td><span class="score ok">0.77</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td><b>Nineteen</b><div class="sub">netuid 19 · inference</div></td>
+          <td class="num">5.51178</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="7.7" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">6.4%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,2.0 110.0,20.4"/></svg></td>
+          <td class="num">47</td>
+          <td class="num">116</td>
+          <td class="num">48%</td>
+          <td><span class="score ok">0.87</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td><b>Chutes</b><div class="sub">netuid 64 · compute</div></td>
+          <td class="num">3.62876</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="5.0" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">4.2%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,17.6 110.0,2.0"/></svg></td>
+          <td class="num">14</td>
+          <td class="num">207</td>
+          <td class="num">33%</td>
+          <td><span class="score ok">0.87</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">9</td>
+          <td><b>Apex</b><div class="sub">netuid 1 · text</div></td>
+          <td class="num">3.28468</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="4.6" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">3.8%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,4.0 110.0,2.0"/></svg></td>
+          <td class="num">6</td>
+          <td class="num">209</td>
+          <td class="num">40%</td>
+          <td><span class="score ok">0.74</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">10</td>
+          <td><b>Pretraining</b><div class="sub">netuid 9 · training</div></td>
+          <td class="num">2.99597</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="4.2" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">3.5%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,11.1 110.0,2.0"/></svg></td>
+          <td class="num">20</td>
+          <td class="num">146</td>
+          <td class="num">15%</td>
+          <td><span class="score ok">0.96</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">11</td>
+          <td><b>Dippy</b><div class="sub">netuid 11 · roleplay</div></td>
+          <td class="num">1.13438</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="1.6" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">1.3%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,26.0 55.0,2.0 110.0,15.4"/></svg></td>
+          <td class="num">8</td>
+          <td class="num">150</td>
+          <td class="num">19%</td>
+          <td><span class="score ok">0.82</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">12</td>
+          <td><b>Targon</b><div class="sub">netuid 4 · inference</div></td>
+          <td class="num">1.04409</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="1.5" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">1.2%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#c62828" stroke-width="1.6" points="0.0,7.2 55.0,2.0 110.0,26.0"/></svg></td>
+          <td class="num">9</td>
+          <td class="num">61</td>
+          <td class="num">48%</td>
+          <td><span class="score ok">0.75</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">13</td>
+          <td><b>NI</b><div class="sub">netuid 27 · inference</div></td>
+          <td class="num">0.92278</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="1.3" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">1.1%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,4.3 55.0,26.0 110.0,2.0"/></svg></td>
+          <td class="num">56</td>
+          <td class="num">88</td>
+          <td class="num">48%</td>
+          <td><span class="score ok">0.87</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">14</td>
+          <td><b>Dataverse</b><div class="sub">netuid 13 · data</div></td>
+          <td class="num">0.76733</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="1.1" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">0.9%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#2e7d32" stroke-width="1.6" points="0.0,25.8 55.0,26.0 110.0,2.0"/></svg></td>
+          <td class="num">30</td>
+          <td class="num">211</td>
+          <td class="num">39%</td>
+          <td><span class="score ok">0.90</span></td>
+          <td class="why">— </td>
+        </tr>
+        <tr>
+          <td class="num">15</td>
+          <td><b>FileTAO</b><div class="sub">netuid 21 · storage</div></td>
+          <td class="num">0.18722</td>
+          <td><svg width="120" height="10" viewBox="0 0 120 10" aria-label="share"><rect x="0" y="0" width="120" height="10" fill="#eeeeee" rx="2"/><rect x="0" y="0" width="0.3" height="10" fill="#1565c0" rx="2"/></svg><div class="sub">0.2%</div></td>
+          <td><svg width="110" height="28" viewBox="0 0 110 28" aria-label="emission trend"><polyline fill="none" stroke="#c62828" stroke-width="1.6" points="0.0,2.7 55.0,2.0 110.0,26.0"/></svg></td>
+          <td class="num">10</td>
+          <td class="num">127</td>
+          <td class="num">44%</td>
+          <td><span class="score mid">0.55</span></td>
+          <td class="why">emission unstable (CV 0.56) <span class="badge bad">collapse -22.5σ</span></td>
+        </tr></tbody>
+  </table>
+
+  <div class="panel">
+    <h2 style="font-size:14px;margin:0 0 8px">Consensus / emission anomalies</h2>
+    <ul style="margin:0;padding-left:18px"><li><b>Taoshi</b> (netuid 8) — spike +260.5% · z=+67.18 · 8.80052 → 31.72900</li><li><b>FileTAO</b> (netuid 21) — collapse -85.8% · z=-22.50 · 1.31355 → 0.18722</li></ul>
+  </div>
+</body></html>
